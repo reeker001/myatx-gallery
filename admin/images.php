@@ -1,0 +1,7 @@
+<?php
+require dirname(__DIR__) . '/includes/bootstrap.php';require_admin();
+if(is_post()){verify_csrf();$id=(int)($_POST['id']??0);$stmt=$db->prepare('SELECT filename FROM images WHERE id=?');$stmt->bind_param('i',$id);$stmt->execute();$image=$stmt->get_result()->fetch_assoc();if($image){$stmt=$db->prepare('DELETE FROM images WHERE id=?');$stmt->bind_param('i',$id);$stmt->execute();$path=$config['uploads_dir'].'/'.$image['filename'];if(is_file($path))unlink($path);flash('success','Photograph removed.');}redirect('admin/images.php');}
+$images=$db->query('SELECT images.*,users.name author FROM images JOIN users ON users.id=images.user_id ORDER BY images.created_at DESC')->fetch_all(MYSQLI_ASSOC);$admin_title='Images';require __DIR__.'/_header.php';
+?>
+<?php if(!$images):?><div class="admin-panel"><p>No photographs have been uploaded yet.</p></div><?php else:?><div class="admin-image-grid"><?php foreach($images as $image):?><article><img src="<?=e(image_src($image['filename']))?>" alt=""><div><strong><?=e($image['title'])?></strong><small>by <?=e($image['author'])?></small><form method="post" onsubmit="return confirm('Remove this photograph permanently?')"><?=csrf_field()?><input type="hidden" name="id" value="<?=$image['id']?>"><button class="danger-link" type="submit">Remove</button></form></div></article><?php endforeach;?></div><?php endif;?>
+<?php require __DIR__.'/_footer.php';?>

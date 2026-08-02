@@ -1,0 +1,59 @@
+/**
+ * MyATX SAMPLE THEME
+ * ------------------
+ * Copy this entire folder, rename the folder, and edit theme.json before
+ * creating your own theme. Each value below explains what it controls.
+ *
+ * Important: the name after data-theme must match the folder name.
+ */
+:root,
+[data-theme="sample-theme"] {
+  /* Main page background behind every gallery, album, form, and admin page. */
+  --bg: #f3efe7;
+
+  /* Cards and raised sections: forms, album cards, empty states, and panels. */
+  --surface: #faf7f1;
+
+  /* Primary text, headings, navigation, borders on logo marks, and dark buttons. */
+  --ink: #20221d;
+
+  /* Secondary text: descriptions, captions, helper text, dates, and metadata. */
+  --muted: #77766e;
+
+  /* Subtle borders and dividers around forms, cards, tables, and page sections. */
+  --line: #d8d2c6;
+
+  /* Accent details: eyebrow labels, links, selected controls, and highlights. */
+  --accent: #b24c2e;
+
+  /* Shadow beneath raised forms, cards, and panels. The last value controls opacity. */
+  --shadow: 0 18px 50px rgba(45, 38, 27, 0.09);
+}
+
+/**
+ * OPTIONAL PAGE-SPECIFIC COLORS
+ * -----------------------------
+ * The variables above are enough for a complete theme. Uncomment and edit any
+ * examples below when you want to target one particular part of the gallery.
+ */
+
+/* Changes the color of the solid primary buttons. */
+/* .button { background: #20221d; color: #f3efe7; } */
+
+/* Changes the background behind the large introduction on the Browse page. */
+/* .hero { background-color: #f3efe7; } */
+
+/* Changes the background of photograph and album cards. */
+/* .photo-card, .album-card { background-color: #faf7f1; } */
+
+/* Changes the overlay behind photograph titles when a visitor points to a photo. */
+/* .photo-overlay { background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); } */
+
+/* Changes the administrator sidebar background. */
+/* .admin-sidebar { background-color: #eee7dc; } */
+
+/* Changes input and text-area backgrounds inside forms. */
+/* .panel input, .panel textarea { background-color: transparent; } */
+
+/* Adds an optional image stored in this theme's images folder. */
+/* .hero { background-image: url("images/hero-background.webp"); } */

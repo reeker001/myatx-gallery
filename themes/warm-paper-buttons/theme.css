@@ -1,0 +1,45 @@
+:root,
+[data-theme="warm-paper-buttons"] {
+  --bg: #f3efe7;
+  --surface: #faf7f1;
+  --ink: #20221d;
+  --muted: #77766e;
+  --line: #d8d2c6;
+  --accent: #b24c2e;
+  --shadow: 0 18px 50px rgba(45, 38, 27, 0.09);
+}
+
+/* Give every text link in the top navigation a clear button shape. */
+[data-theme="warm-paper-buttons"] .site-header nav > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1;
+  transition: background-color .2s, border-color .2s, color .2s, transform .2s;
+}
+
+[data-theme="warm-paper-buttons"] .site-header nav > a:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Keep the Join button visually prominent while matching the new shape. */
+[data-theme="warm-paper-buttons"] .site-header nav > a.button {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+[data-theme="warm-paper-buttons"] .site-header nav > a.button:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
